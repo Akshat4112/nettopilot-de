@@ -60,7 +60,7 @@ const complete = (
 }
 
 describe('SalarySummary', () => {
-  it('leads with recurring take-home pay, tax year and estimate status before details', () => {
+  it('leads with recurring take-home pay, calculation year and estimate status before details', () => {
     render(<SalarySummary result={complete()} />)
     const summary = screen.getByRole('region', { name: 'Salary summary' })
     const primary = within(summary).getByRole('region', {
@@ -70,7 +70,7 @@ describe('SalarySummary', () => {
     expect(primary).toHaveAttribute('aria-atomic', 'true')
     expect(summary.children[1]).toBe(primary)
     expect(primary).toHaveTextContent(
-      'Estimated take-home pay for tax year 2026',
+      'Estimated take-home pay for calculation year 2026',
     )
     expect(primary).toHaveTextContent('€4,300.00')
     for (const detail of [

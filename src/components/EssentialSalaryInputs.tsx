@@ -108,7 +108,7 @@ const correctionFields: readonly { field: Field; id: string; label: string }[] =
   [
     { field: 'gross', id: 'np-gross', label: 'Gross salary' },
     { field: 'period', id: 'np-period', label: 'Salary frequency' },
-    { field: 'year', id: 'np-year', label: 'Tax year' },
+    { field: 'year', id: 'np-year', label: 'Calculation year' },
     { field: 'taxClass', id: 'np-class', label: 'Tax class' },
     { field: 'federalState', id: 'np-state', label: 'Federal state' },
     { field: 'churchTax', id: 'np-church', label: 'Church-tax liability' },
@@ -375,7 +375,7 @@ export function EssentialSalaryInputs() {
           {fieldError('period')}
         </div>
         <div className="np-field">
-          <label htmlFor="np-year">Tax year</label>
+          <label htmlFor="np-year">Calculation year</label>
           <select
             id="np-year"
             aria-invalid={submitted && Boolean(fieldErrors.year)}
@@ -618,7 +618,7 @@ export function EssentialSalaryInputs() {
             {shareUrl !== '' && (
               <div className="np-field">
                 <label htmlFor="np-share-url">
-                  Private-settings link (select and copy)
+                  Shareable settings link (select and copy)
                 </label>
                 <input
                   id="np-share-url"

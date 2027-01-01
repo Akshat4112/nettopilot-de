@@ -18,9 +18,7 @@ test('NP-TRUST-004 keeps the bilingual disclaimer next to actual results', async
   // Use only the fictional supported payroll smoke fixture.
   await page.locator('#np-gross').fill('5000')
   await page.getByLabel('Tax class', { exact: true }).selectOption('4')
-  await page
-    .getByLabel('Federal state', { exact: true })
-    .selectOption('DE-BW')
+  await page.getByLabel('Federal state', { exact: true }).selectOption('DE-BW')
   await page.getByLabel('Church-tax liability').selectOption('not_liable')
   await page.getByLabel('Date of birth', { exact: true }).fill('1990-01-01')
   await page.getByLabel('Number of children').fill('0')
@@ -32,9 +30,8 @@ test('NP-TRUST-004 keeps the bilingual disclaimer next to actual results', async
   await expect(salaryNotice).toBeVisible()
   await expect(salaryNotice).toHaveText(/not an official payslip/)
   expect(
-    await salaryNotice.evaluate(
-      (element) =>
-        element.previousElementSibling?.classList.contains('salary-summary'),
+    await salaryNotice.evaluate((element) =>
+      element.previousElementSibling?.classList.contains('salary-summary'),
     ),
   ).toBe(true)
 
@@ -68,7 +65,7 @@ test('NP-TRUST-004 keeps the bilingual disclaimer next to actual results', async
       if (!results) return false
       return Boolean(
         results.compareDocumentPosition(element) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
+        Node.DOCUMENT_POSITION_FOLLOWING,
       )
     }),
   ).toBe(true)
